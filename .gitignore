@@ -1,0 +1,68 @@
+# ==========================================
+# DocuLedger - Git Ignore Configuration
+# Protects sensitive keys, local databases, build artifacts & logs
+# ==========================================
+
+# Database & Runtime Data Stores (Sensitive)
+**/data/
+data/
+*.db
+*.mv.db
+*.trace.db
+
+# Cryptographic Keys & Keystores (Sensitive Security Credentials)
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+*.crt
+*.der
+docledger-keystore.jks
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Maven & Java Build Outputs
+**/target/
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.rar
+
+# Node / Frontend Dependencies & Build Outputs
+**/node_modules/
+node_modules/
+**/dist/
+dist/
+**/build/
+build/
+.npm
+.eslintcache
+
+# IDE, Editors & OS Files
+.vscode/
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs & Temporary Files
+*.log
+logs/
+*.tmp
+*.temp

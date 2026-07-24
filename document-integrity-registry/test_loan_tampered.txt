@@ -1,0 +1,11 @@
+This is a sample loan agreement document.
+
+LOAN AGREEMENT
+Loan Number: LOAN-2026-001
+Borrower: John Doe
+Lender: Example Bank
+Amount: $350,000
+Interest Rate: 5.5%
+Term: 30 years
+
+This agreement is entered into on July 24, 2026.

@@ -1,0 +1,49 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: docledger
+  datasource:
+    url: jdbc:h2:file:./data/docledger;DB_CLOSE_ON_EXIT=FALSE;AUTO_RECONNECT=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.H2Dialect
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 100MB
+
+# DocuLedger Configuration
+docledger:
+  batch:
+    # Batch every N seconds (for demo: 30s; production: 900s)
+    interval-seconds: 30
+    # Or batch when this many documents are queued
+    max-queue-size: 10
+  crypto:
+    # ECDSA key pair file (auto-generated on first run)
+    keystore-path: ./data/docledger-keystore.jks
+    keystore-password: docledger-demo
+    key-alias: merkle-signer
+
+# OpenAPI / Swagger
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: method
